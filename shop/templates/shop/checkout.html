@@ -1,0 +1,28 @@
+{% extends 'shop/base.html' %}
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Checkout</h1>
+
+<form method="post" class="card p-4 shadow-sm" style="max-width:400px;">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Your name</label>
+        <input name="name" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input name="email" type="email" class="form-control" required>
+    </div>
+
+    <button class="btn btn-success w-100">Place order</button>
+</form>
+
+<div class="mt-4">
+    <a href="{% url 'cart_detail' %}" class="btn btn-secondary">
+        Back to cart
+    </a>
+</div>
+{% endblock %}

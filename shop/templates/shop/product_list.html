@@ -1,0 +1,28 @@
+{% extends 'shop/base.html' %}
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Products</h1>
+
+{% if products %}
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="text-muted">{{ product.description|default:"No description" }}</p>
+                    <p class="fw-bold">${{ product.price }}</p>
+
+                    <a href="{% url 'cart_add' product.id %}" class="btn btn-primary w-100">
+                        Add to cart
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No products yet.</p>
+{% endif %}
+{% endblock %}
